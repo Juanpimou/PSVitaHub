@@ -1,0 +1,106 @@
+# Changelog — PS Vita Hub
+
+## v1.1.1 (2026-12-01)
+
+### Novedades (Español)
+- **Rediseño completo de la ficha de juego (Game Hub) en 5 secciones verticales estilo PS5 Store**:
+  - Cabecera fija superior con icono cuadrado del juego, título, botón de volver y acceso a Descargas, con scroll vertical suave mediante cruceta, stick izquierdo o arrastre táctil.
+  - **1. Hero Superior**: píldoras de plataforma y categoría, título grande, nota media + 5 estrellas vectoriales + total de votos, botones redondeados (**Descargar / Jugar ahora**, **Favoritos**, **•••**) y tarjeta translúcida oscura (*glassmorphism*) a la derecha con autor, fecha, tamaño, origen del catálogo (`Fuente:`) y plugins requeridos.
+  - **2. Media**: carrusel horizontal `16:9` con el **Tráiler Oficial de YouTube** (icono `▶` vectorial) seguido de todas las capturas ampliables a pantalla completa.
+  - **3. Novedades y Notas**: tarjetas estilo PS5 con notas de versión, rutas de instalación / Data Files y estado de plugins requeridos con instalación en 1 clic.
+  - **4. Valoraciones y Comentarios**: tarjeta dividida estilo PS5 con nota grande, sentimiento (*Muy positivo*), 5 estrellas vectoriales, **5 barras horizontales de desglose (`5★` a `1★`)** conectadas a Cloudflare D1, filtro rápido por idioma (`Todos / ES / EN / FR`), botón **«Valorar y comentar»** y comentarios con avatar circular.
+  - **5. Información del juego**: dos columnas inferiores con descripción completa desplazable y ficha técnica detallada.
+- **Estrellas e icono Play vectoriales nativos en VitaGL**:
+  - Nueva primitiva `drawStarRating()` con estrellas geométricas de 5 puntas y clipping horizontal exacto para medias estrellas (`4.25`), eliminando por completo los glifos `?` de la fuente TTF.
+- **Opción «Agradecimientos / Credits & Acknowledgments» en el menú `SELECT`**:
+  - Acceso directo desde `SELECT` a un modal estilo PS5 con los créditos y licencias de **VegettoSan (PSVitaAlive)**, **Rinnegatamante (VitaDB)**, **Team ONElua (AutoPlugin II)**, **Libretro Team (RetroArch)** y la comunidad **PS Vita / VitaSDK / VitaGL**.
+
+---
+
+### What's New (English)
+- **Complete 5-Section PS5 Store Game Hub Redesign**: Sticky top header (`icon + title`) with smooth vertical scrolling across **Hero** (with glassmorphism metadata card), **Media** (`16:9` YouTube Trailer + fullscreen screenshots), **Official News & Notes**, **Ratings & Reviews** (PS5 split card with live `5★–1★` histogram bars from Cloudflare D1, language filter `All/ES/EN/FR`, and avatar comments), and **Game Info** (two-column description + full metadata).
+- **Native VitaGL Vector Stars & Play Icon**: Geometric 5-point `drawStarRating()` with exact horizontal scissor clipping for fractional ratings (e.g. `4.25`) and vector Play triangle, eliminating all `?` missing-glyph boxes.
+- **"Credits & Acknowledgments" in `SELECT` Menu**: Dedicated PS5-styled modal crediting **VegettoSan (PSVitaAlive)**, **Rinnegatamante (VitaDB)**, **Team ONElua (AutoPlugin II)**, **Libretro Team**, and the **PS Vita / VitaSDK / VitaGL** community.
+
+---
+
+## v1.1.0 (2026-12-01)
+
+> **⚠️ IMPORTANTE / IMPORTANT — REINICIO RECOMENDADO / REBOOT RECOMMENDED**
+>
+> **ES:** Al actualizar a **PS Vita Hub v1.1.0**, la app detectará automáticamente si el daemon `ur0:tai/psvitahub_daemon.suprx` (`v109`) fue actualizado y te ofrecerá el botón **«Reiniciar PS Vita ahora»** (el aviso desaparece automáticamente tras reiniciar una vez).
+>
+> **EN:** When updating to **PS Vita Hub v1.1.0**, the app automatically detects updated `ur0:tai/psvitahub_daemon.suprx` (`v109`) or taiHEN modules and offers a 1-tap **"Reboot PS Vita now"** prompt (automatically cleared after 1 reboot).
+
+---
+
+### Novedades (Español)
+- **Atribución oficial y Multi-Repositorio (`PSVitaAlive` + `VitaDB` + `custom_sources.json`)**:
+  - Integración nativa de la API pública de **VitaDB** (`vitadb_hbs.json`) fusionando homebrews, ports y emuladores sin duplicados.
+  - Cada ficha muestra su origen real (`Fuente: PSVitaAlive / VitaDB / AutoPlugin II / Libretro / ...`) y créditos completos en `README.md` siguiendo `CATALOG_LICENSE.md`.
+- **Nueva pestaña `Emuladores` + Subsección de `ROMs` Homebrew / Dominio Público**:
+  - Agrupa y destaca emuladores nativos (**RetroArch**, **Adrenaline**, **DaedalusX64**, **Flycast**, **mGBA**, **Snes9xVITA**, **PicoDrive**, **ScummVM**, etc.).
+  - Subsección de ROMs legales organizadas por sistema (`GBA`, `SNES`, `NES`, `N64`, `Mega Drive`, `PS1`, `PSP`) con guardado automático en `ux0:data/ROMs/<SISTEMA>/` o `ux0:pspemu/`.
+- **Lanzador Directo desde cada ficha (`Jugar ahora`)**:
+  - Botón principal verde destacado **«Jugar ahora»** en títulos instalados (PS Vita, Ports, Homebrew, Emuladores, PSP y PS1), lanzando directamente la app o **Adrenaline** (`PSPEMUCFW`).
+- **Gestor completo de Plugins taiHEN + Copias de Seguridad (`Backups`)**:
+  - Catálogo ampliado inspirado en **AutoPlugin II**, pestaña **taiHEN** para activar/desactivar (`#`) o eliminar plugins de `config.txt`, y pestaña **Backups** para crear/restaurar copias `ux0:data/PSVitaHub/backups/config_YYYYMMDD_HHMMSS.txt` con 1 toque.
+- **Tráiler Oficial de YouTube integrado en cada ficha**:
+  - Búsqueda y caché asíncrona (`ux0:data/PSVitaHub/trailers_cache.json`) con miniatura `hqdefault.jpg` y acceso directo **▶ Tráiler Oficial** (`△`).
+- **Sistema Global de Estrellas (1–5) y Comentarios Multi-Idioma (Cloudflare Workers + D1)**:
+  - Valoraciones y comentarios comunitarios con nota media en cada ficha, teclado nativo `sceImeDialog` UTF-8 (máx. 280 chars), apodo configurable, filtro por idioma y `device_hash` anónimo (`SHA-256` de `sceKernelGetOpenPsId`).
+- **Notificaciones nativas `SceLsdb`, Iconos `128×128` en `bgdl` y Acelerador 4× para `archive.org`**:
+  - Carátula real `128×128` en `ux0:bgdl/t/<id>/icon0.png`, notificaciones nativas que lanzan el juego directamente al tocarlas, supresión de tarjetas `[Foto]`, BearSSL `-O3` con `ChaCha20-Poly1305` prioritario, ventana TCP `256 KB` y 4 conexiones `Range` paralelas estilo `internetarchive` para `archive.org`.
+
+---
+
+### What's New (English)
+- **Official Attribution & Multi-Repository Support (`PSVitaAlive` + `VitaDB` + `custom_sources.json`)**: Native VitaDB API merge without duplicates, `Catalog source:` metadata on every Game Hub page, and full credits in `README.md`.
+- **New `Emulators` Tab + Legal Homebrew / Public Domain `ROMs`**: Highlights major PS Vita emulators and organizes legal homebrew ROMs by system (`GBA`, `SNES`, `NES`, `N64`, `Mega Drive`, `PS1`, `PSP`) auto-routed to `ux0:data/ROMs/<SYSTEM>/` or `ux0:pspemu/`.
+- **Direct Game Launcher (`Play Now`)**: Highlighted green **Play Now** button on installed titles launching native apps directly or **Adrenaline** (`PSPEMUCFW`) for PSP/PS1 ISOs.
+- **Full taiHEN Plugin Manager & `config.txt` Backups**: Expanded AutoPlugin II-inspired catalog, live `config.txt` enable/disable (`#`)/remove view, and 1-tap timestamped `config.txt` backup & restore.
+- **Official YouTube Trailer Card**: Asynchronous trailer lookup & disk cache (`trailers_cache.json`) with thumbnail card and direct YouTube playback (`△`).
+- **Global 1–5 Star Ratings & Multi-Language Comments (Cloudflare Workers + D1)**: Community star ratings & reviews with anonymous `SHA-256` console hash, custom nickname, language filter, and native UTF-8 `sceImeDialog` input.
+- **Native `SceLsdb` Game Notifications, `128×128` BGDL Icons & 4× `archive.org` Accelerator**: Real game covers in LiveArea BGDL, tap-to-play native notifications, `[Photo]` notice suppression, BearSSL `-O3` + `ChaCha20-Poly1305`, `256 KB` TCP buffers, and 4× parallel `Range` streaming for `archive.org`.
+
+---
+
+## v1.0.0 (2026-11-28)
+
+> **⚠️ IMPORTANTE / IMPORTANT — REINICIO OBLIGATORIO / REBOOT REQUIRED**
+>
+> **ES:** Después de instalar o actualizar a **PS Vita Hub v1.0.0**, **es obligatorio reiniciar tu PS Vita una vez** para que `SceShell` cargue el nuevo daemon `ur0:tai/psvitahub_daemon.suprx` de 64 bits (soporte ZIP64 >2 GB, supresión total de errores `C2` en LiveArea y respaldo de desinstalación).
+>
+> **EN:** After installing or updating to **PS Vita Hub v1.0.0**, **you MUST reboot your PS Vita once** so `SceShell` loads the updated 64-bit `ur0:tai/psvitahub_daemon.suprx` daemon (ZIP64 >2 GB extraction, LiveArea `C2` error suppression, and SceShell uninstall fallback).
+
+---
+
+### Novedades (Español)
+- **Detector automático de requisitos de plugins por port**:
+  - Analiza automáticamente los metadatos de cada port buscando plugins necesarios (`kubridge.skprx`, `fd_fix.skprx`, `repatch.skprx`, `capunlocker.skprx`, `itls.skprx`/`itls.suprx`, `sharpscale.skprx`, `ioplus.skprx`) y comprueba en tiempo real tu `config.txt` activo (`ur0:tai/` o `ux0:tai/`).
+  - En el **Game Hub** muestra píldoras en verde (`✓`) si ya está activo o en ámbar si falta, con botón directo **«Instalar plugin requerido»** (descarga en `ur0:tai/` y copia de seguridad `.bak` automática).
+- **Comprobación inteligente de espacio libre en `ux0:` antes de descargar**:
+  - Verifica el espacio libre real con `sceIoDevctl` (`×1.15` para `.pkg`/`.vpk` simples y `tamaño_vpk + tamaño_zip × 2.2` para ports con `Data Files`), mostrando un modal claro estilo PS5 si falta espacio antes de iniciar la cola.
+- **Selector de ordenación y navegación 100% con botones en todos los listados**:
+  - Píldora interactiva **«Ordenar: Recientes / A–Z / Mayor tamaño / Menor tamaño / Instalados»** en **Ports**, **Utilidades**, **Explorar** y **Búsqueda**, manejable tanto por toque táctil como completamente con cruceta (`↑`/`↓`/`←`/`→` + `✕`).
+  - `L` y `R` reservados estrictamente para cambiar entre pestañas superiores en todas las vistas.
+- **Soporte para catálogos JSON personalizados (`custom_sources.json`)**:
+  - Genera automáticamente la plantilla `ux0:data/PSVitaHub/custom_sources.json` al iniciar, descarga/cachéa cada fuente externa, fusiona sus juegos y portadas en la caché persistente y muestra el número de fuentes activas en el menú `•••` (`SELECT`).
+- **Extracción nativa 64 bits ZIP64 para Data Files > 2 GB y corrección de error `C2`**:
+  - Nuevo backend nativo de 64 bits (`SceIofilemgr` `SceOff` + `unzOpen2_64`) tanto en `psvitahub_daemon.suprx` como en `PSVitaHub.self` que elimina el límite de 2 GiB en ports grandes (*Resident Evil Code: Veronica X*, *Super Mario Galaxy*, *GTA: San Andreas*, *NFS Underground 2*, etc.).
+  - Hook `ExportFilePatched` endurecido para suprimir cualquier aviso de error `C2` en la bandeja nativa de notificaciones de LiveArea.
+- **Fluidez 60 FPS sin bloqueos ni pulsaciones perdidas**:
+  - Escritura de `index.bin` completamente sin bloqueo de mutex, aislamiento de hilos secundarios en CPU 1 y CPU 2 con pausa automática durante la navegación, traslado del escaneo de `ux0:`/`bgdl` fuera del hilo principal y lectura completa del buffer de 16 paquetes del mando.
+- **Desinstalación completa fiable**:
+  - Corrección de `ScePafInit` / `ScePromoterUtil`, respaldo automático de borrado de burbuja desde `SceShell` (`psvitahub_daemon.suprx`), borrado recursivo seguro sin agotar descriptores y limpieza completa de carpetas `ux0:data/<port>/` (incluyendo prefijo de Title ID como `ux0:data/recvx/`).
+
+---
+
+### What's New (English)
+- **Automatic Port Plugin Dependency Detector**: Detects required plugins (`kubridge.skprx`, `fd_fix.skprx`, `repatch.skprx`, `capunlocker.skprx`, `itls`, `sharpscale.skprx`, `ioplus.skprx`), audits your active `config.txt` in real time, shows green/amber pills in Game Hub, and offers a 1-click **"Install required plugin"** button with `.bak` backup.
+- **Pre-Download `ux0:` Free Space Check**: Validates free storage (`×1.15` for simple `.pkg`/`.vpk`, `vpk + zip × 2.2` for Data Files ports) and displays a PS5 insufficient-space modal before queueing.
+- **Catalog Sorting & Full Button Navigation**: Interactive **Sort** selector (*Latest / A–Z / Largest / Smallest / Installed*) and filter chips across **Ports**, **Utilities**, **Browse**, and **Search**, 100% navigable via D-Pad/buttons and Touch (`L`/`R` strictly switch tabs).
+- **Custom JSON Catalog Sources (`custom_sources.json`)**: Auto-creates `ux0:data/PSVitaHub/custom_sources.json`, caches and merges custom JSON feeds and cover art, and displays active custom source count in the `•••` (`SELECT`) menu.
+- **64-bit ZIP64 Extraction (>2 GB Data Files) & LiveArea `C2` Fix**: Native 64-bit `SceIofilemgr` `unzOpen2_64` eliminates the 2 GiB `ftell` overflow in both the app and `SceShell` daemon, and suppresses `C2` LiveArea export popups.
+- **Locked 60 FPS Responsiveness**: Lock-free `index.bin` writes, CPU 1/2 background worker isolation with automatic pause while navigating, zero main-thread SD2Vita polling, and full 16-packet controller ring-buffer capture.
+- **Reliable Complete Uninstaller**: Fixed `ScePafInit` + `SceShell` daemon `ScePromoterUtil` fallback, FD-safe recursive removal, and full Port Data Files cleanup (`ux0:data/<folder>/`).
